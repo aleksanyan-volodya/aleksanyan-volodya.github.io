@@ -1,0 +1,54 @@
+---
+layout: page
+title: offers
+permalink: /offers/
+description: Internships, PhDs and seminars received by email, shared with other students.
+nav: false
+sitemap: false
+noindex: true
+sheet_id: 1Agm3ABlxCaUKnzvYVE1gVKDyiOrIs3cE79E0l-tzyVA
+---
+
+<style>
+  .offers-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .offers-bar button {
+    font-family: "Space Mono", monospace; padding: 7px 14px; border-radius: 999px; font-size: .78rem; cursor: pointer;
+    border: 1px solid var(--global-divider-color); background: transparent; color: var(--global-footer-text-color);
+  }
+  .offers-bar button:hover { border-color: var(--global-theme-color); color: var(--global-theme-color); }
+  .offers-bar button[aria-pressed="true"] { background: var(--global-text-color); color: var(--global-bg-color); border-color: var(--global-text-color); }
+  .offers-bar input {
+    flex: 1 1 200px; min-width: 0; padding: 8px 16px; border-radius: 999px; font-family: "Space Mono", monospace; font-size: .8rem;
+    background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); color: var(--global-text-color);
+  }
+  .offers-bar button:focus-visible, .offers-bar input:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
+  .offers-status { color: var(--global-footer-text-color); margin: 24px 0; }
+  .offer {
+    background: var(--global-card-bg-color); border: 1px solid var(--global-divider-color); border-radius: 8px;
+    padding: 20px; margin-bottom: 16px; overflow-wrap: anywhere;
+  }
+  .offer-top { font-family: "Space Mono", monospace; font-size: .75rem; color: var(--global-footer-text-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .offer-top strong { color: var(--global-hover-color); }
+  .offer h2 { font-family: "Newsreader", Georgia, serif; font-size: 1.3rem; font-weight: 600; line-height: 1.25; margin: 8px 0 2px; }
+  .offer-where { color: var(--global-footer-text-color); margin: 0 0 10px; }
+  .offer-facts { font-size: .9rem; margin: 0 0 10px; }
+  .offer-summary { margin: 0 0 12px; line-height: 1.5; }
+  .offer-links { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: .95rem; }
+</style>
+
+<div id="offers" data-sheet="{{ page.sheet_id }}">
+  <div class="offers-bar">
+    <button type="button" data-view="offers" aria-pressed="true">Internships and PhDs</button>
+    <button type="button" data-view="seminars" aria-pressed="false">Seminars</button>
+    <input type="search" id="offers-search" placeholder="Search a topic, a place, a lab" aria-label="Search">
+  </div>
+  <div class="offers-bar" id="offers-types">
+    <button type="button" data-type="" aria-pressed="true">All</button>
+    <button type="button" data-type="internship" aria-pressed="false">Internships</button>
+    <button type="button" data-type="phd" aria-pressed="false">PhDs</button>
+  </div>
+  <p class="offers-status" id="offers-status" role="status">Loading…</p>
+  <div id="offers-list"></div>
+</div>
+
+<script defer src="{{ '/assets/js/offers.js' | relative_url | bust_file_cache }}"></script>
