@@ -25,9 +25,7 @@ noindex: true
 
 Poster presenting **K. Yang, K. Swanson, W. Jin, C. Coley, …, T. Jaakkola, K. Jensen, R. Barzilay**,
 _Analyzing Learned Molecular Representations for Property Prediction_, J. Chem. Inf. Model. 59(8), 2019,
-with my from-scratch reproduction of the D-MPNN on ESOL and an extension on message-passing depth.
-
-Master 2 Mathématiques et IA.
+with a reproduction of the D-MPNN on ESOL and an extension on message-passing depth.
 
 <div class="poster-actions">
   <a class="primary" href="{{ '/assets/posters/Aleksanyan_DMPNN_poster.pdf' | relative_url }}" target="_blank" rel="noopener">Open PDF</a>
